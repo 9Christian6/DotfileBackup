@@ -59,3 +59,4 @@ alias editaliases="nvim $HOME/.aliases"
 alias ff='"$BIN/gifFetch.py" --ascii'
 alias open="startSilent xdg-open"
 alias reSearch="find -type d -printf '%d\t%P\n' | sort -r -nk1 | cut -f2-"
+alias codex-local-start="codex-local -m llmfit-qwen3.5-35b-a3b-claude-4.6-opus-reasoning-distilled.q4_k_m:latest --context 131072"
