@@ -3,8 +3,8 @@ map <C-h> navigate previous
 map <C-l> navigate next
 map h scroll half-up
 map l scroll half-down
-map <Button1> scroll half-down
-map <Button3> scroll half-up
+# map <Button1> scroll half-down
+# map <Button3> scroll half-up
 
 # Jump to first/last page
 map gg goto top
