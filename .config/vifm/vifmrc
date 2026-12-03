@@ -235,7 +235,7 @@ filetype {*.svg} feh &
 
 filetype {*.gif} ffplay -loop -1 > /dev/null 2>&1 &
 
-filetype <image/*> feh &
+filetype <image/*> feh -Z --force-aliasing&
 
 fileviewer <audio/*>
     \ vifmimg audio %px %py %pw %ph %c
@@ -505,7 +505,7 @@ set viewcolumns=-{name}..,20{}.
 " Select all entries without moving the cursor, then clear the selection.
 " Large directory trees can take time to scan; gA forces a fresh calculation.
 " autocmd DirEnter * %select | normal! ga | nohlsearch
-autocmd DirEnter * select! */ | select .*/ | unselect ../ | execute "normal! m9gg[Sga'9" | nohlsearch
+" autocmd DirEnter * select! */ | select .*/ | unselect ../ | execute "normal! m9gg[Sga'9" | nohlsearch
 
 " Filter-out build and temporary files
 "
