@@ -94,6 +94,8 @@ bindsym $mod+Control+d exec --no-startup-id $HOME/Bin/CommandPalletteLogging.py 
 #KeyBindings
 #Key Bindings
 #Keybinds
+bindsym $mod+Control+Shift+k exec $BIN/katakana.py
+bindsym $mod+Control+f focus child
 bindsym $mod+Control+q exec --no-startup-id /home/christian/Bin/takeScreenshot.sh
 bindsym $mod+u exec /home/christian/Bin/removeUrgency.sh
 bindsym $mod+c exec --no-startup-id brave-browser 

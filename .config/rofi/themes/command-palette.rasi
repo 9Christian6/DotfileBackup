@@ -1,0 +1,55 @@
+@theme "default.rasi"
+configuration {
+  show-icons: false;
+}
+
+* {
+  bg: #11121D40;
+  bg-alt: #444b6a;
+
+  fg: #FFFFFF;
+  fg-alt: #787c99;
+
+  background-color: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+
+prompt {
+  enabled: true;
+  background-color: #aa00aabb;
+}
+
+textbox-prompt-colon {
+  enabled: false;
+}
+
+window {
+  width: 40%;
+  location: center;
+  anchor: center;
+  background-color: transparent;
+}
+
+mainbox {
+  spacing: 10;
+  border-color: #FF00FF;
+  border: 1;
+}
+
+inputbar {
+  background-color: transparent;
+}
+
+entry {
+  padding: 8 20;
+  background-color: transparent;
+  text-color: #FFFFFF;
+  border-radius: 6px;
+}
+
+/* hide list results safely */
+listview {
+  enabled: false;
+}
