@@ -16,6 +16,7 @@
 #
 #
 # Foreground programs have priority over their terminal, regardless of order.
+'nvidia' = ''
 'codex' = ''
 'ollama' = ''
 'inkscape' = ' '
@@ -33,8 +34,8 @@
 'kitty' = ''
 'editpolybar' = ''
 'editi3' = ''
-'htop' = ''
-'btop' = ''
+'htop' = ''
+'btop' = ''
 'alacritty' = ''
 'timer' = '󱎫'
 'nala' = '󰚰'
@@ -53,7 +54,6 @@
 'webmail' = ''
 'open webui' = ''
 'gemini' = ''
-'chatgpt' = ''
 'qwen' = ''
 '7tv' = ''
 'consorsbank' = ' '
@@ -120,6 +120,27 @@
 'fallback_icon' = ''
 
 # Only these explicitly selected pages may override the Brave glyph.
+
+[[overrides]]
+app = 'brave-browser'
+url = 'cms.sic'
+icon = ''
+
+[[overrides]]
+app = 'brave-browser'
+url = 'qwen'
+icon = ''
+
+[[overrides]]
+app = 'brave-browser'
+url = 'chatgpt'
+icon = ''
+
+[[overrides]]
+app = 'brave-browser'
+url = 'cms.cispa.saarland'
+icon = ''
+
 [[overrides]]
 app = 'brave-browser'
 title = 'YouTube'
@@ -164,6 +185,11 @@ icon = ''
 app = 'brave-browser'
 title = 'teams'
 icon = '󰊻'
+
+[[overrides]]
+app = 'kitty'
+title = 'vifm'
+icon = ''
 
 [other]
 fallback_icon = ''
