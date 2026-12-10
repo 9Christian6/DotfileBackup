@@ -1,5 +1,14 @@
 #filetype=bash
 
+unalias update 2>/dev/null || true
+update() {
+    aptui &&
+        sudo snap refresh &&
+        flatpak update &&
+        "$HOME/Bin/UpdateUnmanaged.sh" &&
+        cl
+}
+
 anifetch() {
     command anifetch "$@"
     
