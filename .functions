@@ -2,11 +2,29 @@
 
 unalias update 2>/dev/null || true
 update() {
-    aptui &&
-        sudo snap refresh &&
-        flatpak update &&
-        "$HOME/Bin/UpdateUnmanaged.sh" &&
-        cl
+    local -a failed=()
+
+    if sudo -v; then
+        sudo -n env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l \
+            nala upgrade --update --assume-yes --no-full --no-autoremove --simple \
+            -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
+            </dev/null || failed+=(APT)
+        sudo -n snap refresh </dev/null || failed+=(Snap)
+        sudo -n flatpak update --system --noninteractive --assumeyes </dev/null ||
+            failed+=('system Flatpak')
+    else
+        failed+=(APT Snap 'system Flatpak')
+    fi
+
+    flatpak update --user --noninteractive --assumeyes </dev/null ||
+        failed+=('user Flatpak')
+    "$HOME/Bin/UpdateUnmanaged.sh" --noninteractive </dev/null || failed+=('unmanaged software')
+
+    if (( ${#failed[@]} )); then
+        printf 'Updates requiring attention: %s\n' "${failed[*]}" >&2
+        return 1
+    fi
+    return 0
 }
 
 anifetch() {
