@@ -70,7 +70,7 @@ no_focus [instance="^(web[.]whatsapp[.]com|webmail[.]hiz-saarland[.]de)(__|$)"]
 no_focus [instance="^mail[.]proton[.]me__"]
 
 # start a terminal
-bindsym $mod+Return exec --no-startup-id /home/christian/Opt/kitty/bin/kitty
+bindsym $mod+Return exec --no-startup-id /home/christian/.local/bin/kitty
 
 # kill focused window
 bindsym $mod+Shift+q kill
