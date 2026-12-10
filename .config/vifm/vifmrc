@@ -515,8 +515,8 @@ set viewcolumns=-{name}..,20{}.
 
 " Sample mappings
 
-" Start shell in current directory
-nnoremap s :shell<cr>
+" Open a new kitty window in the current pane's directory
+nnoremap s :!kitty --detach --directory %d<cr>
 
 " Display sorting dialog
 nnoremap S :sort<cr>
@@ -561,8 +561,8 @@ nnoremap I cw<c-a>
 nnoremap cc cw<c-u>
 nnoremap A cw
 
-" Open console in current directory
-nnoremap ,t :!xterm &<cr>
+" Alternate shortcut for a new kitty window in the current pane's directory
+nnoremap ,t :!kitty --detach --directory %d<cr>
 
 " Open editor to edit vifmrc and apply settings after returning to vifm
 nnoremap ,c :write | edit $MYVIFMRC | restart full<cr>

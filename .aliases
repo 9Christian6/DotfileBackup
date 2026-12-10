@@ -1,10 +1,6 @@
 alias :Q='exit'
 alias :q='exit'
 alias :wq='exit'
-alias DS='flatpak run org.desmume.DeSmuME'
-alias M64='nohup mupen64plus ~/Opt/N64Games/Mario64.n64 &'
-#alias update='/home/christian/Bin/Update.sh'
-alias update='sudo nala update && sudo nala upgrade && sudo snap refresh && flatpak update && cl'
 alias cl="xdotool key ctrl+l"
 alias cla="cl"
 alias cleanmake='cmake --build . --target clean'
@@ -34,7 +30,6 @@ alias scriptBackup='/usr/bin/git --git-dir=/home/christian/scripts/ --work-tree=
 alias sudoDotfileBackup='sudo /usr/bin/git --git-dir=/home/christian/dotfiles/ --work-tree=/home/christian'
 alias sudoconfig='sudo /usr/bin/git --git-dir=$HOME/dotfiles --work-tree=$HOME'
 alias tetris='vitetris'
-alias vifm='$HOME/.config/vifm/scripts/vifmrun'
 alias vim='nvim'
 alias zshrc='nvim $HOME/.zshrc && source $HOME/.zshrc'
 alias Weather='curl wttr.in/Heusweiler'
