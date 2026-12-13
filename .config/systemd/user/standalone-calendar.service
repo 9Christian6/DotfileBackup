@@ -1,0 +1,12 @@
+[Unit]
+Description=Standalone calendar CalDAV server
+After=network.target
+
+[Service]
+ExecStart=/home/christian/Opt/standalone-calendar/rustical/target/release/rustical -c /home/christian/Opt/standalone-calendar/config.toml serve
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target
