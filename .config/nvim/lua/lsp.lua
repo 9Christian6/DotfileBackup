@@ -73,6 +73,11 @@ local lspconfig_util = require("lspconfig.util")
 local unpack = table.unpack or unpack
 
 local server_overrides = {
+	jdtls = function(config)
+		config.cmd_env = { JAVA_HOME = vim.fn.stdpath("data") .. "/jdks/jdtls-java25" }
+		return config
+	end,
+
 	pyright = function(config)
 		return vim.tbl_deep_extend("force", config, {
 			settings = {
@@ -181,6 +186,7 @@ end
 
 local ensured_servers = {
 	"clangd",
+	"jdtls",
 	"texlab",
 	"pyright",
 	"ruff",
