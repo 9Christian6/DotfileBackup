@@ -1,59 +1,8 @@
 #filetype=bash
 
 unalias update 2>/dev/null || true
-update_flatpak_refs() {
-    local scope=$1 installed_refs
-    local -a refs
-    shift
-
-    installed_refs=$(flatpak list "$scope" --columns=ref) || return
-    [[ -n $installed_refs ]] || return 0
-    refs=("${(@f)installed_refs}")
-    "$@" flatpak update "$scope" --appstream --noninteractive --assumeyes </dev/null &&
-        # Listing the refs explicitly prevents Flatpak's automatic unused-runtime cleanup.
-        "$@" flatpak update "$scope" --noninteractive --assumeyes -- "${refs[@]}" </dev/null
-}
-
 update() {
-    local -a failed=()
-    local apt_updated=false flatpak_system_updated=false flatpak_user_updated=false
-
-    if sudo -v; then
-        sudo -n env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l \
-            nala upgrade --update --assume-yes --no-full --no-autoremove --simple \
-            -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
-            </dev/null && apt_updated=true || failed+=(APT)
-        sudo -n snap refresh </dev/null || failed+=(Snap)
-        update_flatpak_refs --system sudo -n &&
-            flatpak_system_updated=true || failed+=('system Flatpak')
-    else
-        failed+=(APT Snap 'system Flatpak')
-    fi
-
-    update_flatpak_refs --user &&
-        flatpak_user_updated=true || failed+=('user Flatpak')
-    "$HOME/Bin/UpdateUnmanaged.sh" --noninteractive </dev/null || failed+=('unmanaged software')
-
-    if [[ -t 0 ]]; then
-        if $apt_updated; then
-            sudo apt-get -o APT::Get::Assume-Yes=false -o quiet=0 autoremove ||
-                printf 'APT cleanup declined or incomplete.\n' >&2
-        fi
-        if $flatpak_system_updated; then
-            sudo flatpak uninstall --system --unused ||
-                printf 'System Flatpak cleanup declined or incomplete.\n' >&2
-        fi
-        if $flatpak_user_updated; then
-            flatpak uninstall --user --unused ||
-                printf 'User Flatpak cleanup declined or incomplete.\n' >&2
-        fi
-    fi
-
-    if (( ${#failed[@]} )); then
-        printf 'Updates requiring attention: %s\n' "${failed[*]}" >&2
-        return 1
-    fi
-    return 0
+    "$HOME/Bin/update" "$@"
 }
 
 anifetch() {
