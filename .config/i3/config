@@ -259,6 +259,7 @@ assign [class="Todoist"] number $ws13
 assign [class="Spotify"] number $ws5
 assign [class="StartupTerminal"] number $ws4
 assign [instance="^web[.]whatsapp[.]com(__|$)"] number $ws2
+assign [instance="^127[.]0[.]0[.]1__calendar$"] number $ws13
 assign [instance="^webmail[.]hiz-saarland[.]de(__|$)"] number $ws12
 assign [instance="^mail[.]proton[.]me__"] number $ws12
 
