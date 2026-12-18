@@ -1,6 +1,7 @@
--- disable netrw at the very start of your init.lua
+-- Let nvim-tree handle directory buffers.
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_nvim_dir_plugin = true
 -- optionally enable 24-bit colour
 vim.opt.termguicolors = true
 -- disable annoying banner
@@ -37,6 +38,8 @@ end
 
 -- empty setup using defaults
 require("nvim-tree").setup({
+  disable_netrw = true,
+  hijack_netrw = false,
   reload_on_bufenter = true,
   sync_root_with_cwd = true,
   respect_buf_cwd = true,
