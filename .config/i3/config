@@ -225,6 +225,7 @@ assign [class="discord"] number $ws9
 assign [title="Steam"] number $ws8
 assign [title="steam"] number $ws8
 assign [class="steam"] number $ws8
+assign [class="StartupTerminal"] $ws4
 for_window [class="steam"] border pixel 2
 for_window [class="TelegramDesktop"] border pixel 2
 for_window [class="org.gnome.Nautilus"] border pixel 2
