@@ -19,15 +19,6 @@ local function setup_float_style()
   end)
 end
 
-local function setup_lsp_handlers()
-  vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
-    border = border_style,
-  })
-  vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, {
-    border = border_style,
-  })
-end
-
 local function make_capabilities()
   local ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
   if ok then
@@ -141,7 +132,13 @@ local function define_server_configs(capabilities)
 end
 
 local function setup_mason(capabilities)
+  local registry_cache = vim.fn.stdpath("data") .. "/mason/registries/github/mason-org/mason-registry/"
+  local has_registry_cache = vim.fn.filereadable(registry_cache .. "registry.json") == 1
+    and vim.fn.filereadable(registry_cache .. "info.json") == 1
+
   require("mason").setup({
+    -- Use the local registry at startup when available. :MasonUpdate refreshes it.
+    registry_cache = { refresh = not has_registry_cache },
     ui = {
       icons = {
         package_installed = "✓",
@@ -167,7 +164,6 @@ function M.setup()
     callback = setup_float_style,
   })
   setup_float_style()
-  setup_lsp_handlers()
   setup_diagnostics()
   setup_mason(make_capabilities())
 end
