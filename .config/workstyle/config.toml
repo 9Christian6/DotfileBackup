@@ -160,6 +160,11 @@ app = 'brave-browser'
 title = 'Roll20'
 icon = ''
 
+[[overrides]]
+app = 'brave-browser'
+title = 'teams'
+icon = '󰊻'
+
 [other]
 fallback_icon = ''
 deduplicate_icons = true
