@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Life Timeline
+Comment=Browse photos, journal entries and walking routes
+Exec=/home/christian/Bin/LifeTimeline.sh
+Icon=/home/christian/Pictures/Icons/nextcloud-photos.png
+Terminal=false
+StartupWMClass=Timeline
+Categories=Graphics;Photography;
+Keywords=photos;gallery;journal;walks;
