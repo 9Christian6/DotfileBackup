@@ -16,6 +16,7 @@
 #
 #
 # Foreground programs have priority over their terminal, regardless of order.
+'baobab' = ''
 'nvidia' = ''
 'codex' = ''
 'ollama' = ''
@@ -42,7 +43,7 @@
 'update' = ''
 'weathr' = '󰖕'
 'helden-helden' = '󰞇'
-'calendar' = ' '
+'calendar' = ''
 'timeline' = ''
 'photos' = ' '
 'task' = ''
@@ -188,9 +189,24 @@ title = 'teams'
 icon = '󰊻'
 
 [[overrides]]
+app = 'brave-browser'
+title = 'calendar'
+icon = ''
+
+[[overrides]]
+app = 'brave-browser'
+title = 'timeline'
+icon = ''
+
+[[overrides]]
 app = 'kitty'
 title = 'vifm'
 icon = ''
+
+[[overrides]]
+app = 'kitty'
+title = 'btop'
+icon = ''
 
 [other]
 fallback_icon = ''
