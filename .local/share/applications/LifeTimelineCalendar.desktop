@@ -6,6 +6,5 @@ Exec=/home/christian/Opt/life-timeline-calendar/launch/LifeTimelineCalendar.sh
 TryExec=/home/christian/Opt/life-timeline-calendar/launch/LifeTimelineCalendar.sh
 Icon=office-calendar
 Terminal=false
-StartupWMClass=LifeTimelineCalendar
 Categories=Office;Calendar;
 Keywords=timeline;calendar;events;photos;journal;walks;

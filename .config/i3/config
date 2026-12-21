@@ -286,7 +286,7 @@ for_window [title="NextcloudCalendar"] fullscreen disable
 
 for_window [class="Brave-browser"] floating disable
 for_window [class="^Timeline$"] floating disable
-for_window [class="^LifeTimelineCalendar$"] floating disable
+for_window [class="^(Brave-browser|LifeTimelineCalendar)$" title="^(Calendar · )?Life Timeline$"] floating disable
 for_window [class="^NextcloudCalendar$"] fullscreen disable
 for_window [class="Spotify"] move to workspace number $ws5
 for_window [class="StartupTerminal"] move to workspace number $ws4
