@@ -190,13 +190,13 @@ icon = '󰊻'
 
 [[overrides]]
 app = 'brave-browser'
-title = 'calendar'
-icon = ''
+title = 'Life Timeline'
+icon = ''
 
 [[overrides]]
 app = 'brave-browser'
-title = 'timeline'
-icon = ''
+title = 'calendar'
+icon = ''
 
 [[overrides]]
 app = 'kitty'
