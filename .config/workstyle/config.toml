@@ -190,6 +190,26 @@ icon = '󰊻'
 
 [[overrides]]
 app = 'brave-browser'
+title = 'Photos · Life Timeline'
+icon = ''
+
+[[overrides]]
+app = 'brave-browser'
+title = 'Journal · Life Timeline'
+icon = ''
+
+[[overrides]]
+app = 'brave-browser'
+title = 'Walks · Life Timeline'
+icon = '󰖃'
+
+[[overrides]]
+app = 'brave-browser'
+title = 'Calendar · Life Timeline'
+icon = ''
+
+[[overrides]]
+app = 'brave-browser'
 title = 'Life Timeline'
 icon = ''
 
