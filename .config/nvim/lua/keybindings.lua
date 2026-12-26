@@ -44,6 +44,43 @@ end, {})
 vim.api.nvim_set_keymap("i", "<C-l>", "<ESC>:noh<CR>i", opts)
 vim.api.nvim_set_keymap("v", "<C-l>", ":<C-u>noh<CR>gv", opts)
 
+-- Swap two words in the same buffer.
+local swap_source
+vim.keymap.set("n", "<leader>s", function()
+	local buf = vim.api.nvim_get_current_buf()
+	local tick = vim.api.nvim_buf_get_changedtick(buf)
+	local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+	local word, start_col, end_col =
+		unpack(vim.fn.matchstrpos(vim.api.nvim_get_current_line(), [[\k*\%]] .. (col + 1) .. [[c\k\+]]))
+
+	if start_col == -1 then
+		vim.notify("Place the cursor on a word to swap")
+		return
+	end
+
+	local target = { buf = buf, tick = tick, row = row - 1, start_col = start_col, end_col = end_col, word = word }
+	if not swap_source or swap_source.buf ~= buf or swap_source.tick ~= tick then
+		swap_source = target
+		vim.notify("First word selected. Move to the second word and press " .. vim.g.mapleader .. "s")
+		return
+	end
+
+	local first, second = swap_source, target
+	swap_source = nil
+	if first.word == second.word then
+		return
+	end
+
+	if first.row > second.row or (first.row == second.row and first.start_col > second.start_col) then
+		first, second = second, first
+	end
+
+	-- Replace the later word first so its new length cannot shift the earlier one.
+	vim.api.nvim_buf_set_text(buf, second.row, second.start_col, second.row, second.end_col, { first.word })
+	vim.cmd.undojoin()
+	vim.api.nvim_buf_set_text(buf, first.row, first.start_col, first.row, first.end_col, { second.word })
+end, { desc = "Swap two words", silent = true })
+
 -- Tab navigation
 vim.api.nvim_set_keymap("n", "<LEADER>tt", ":tabnew<CR>", opts)
 vim.api.nvim_set_keymap("n", "<LEADER>tn", ":tabnext<CR>", opts)
@@ -82,15 +119,6 @@ vim.cmd([[cabbrev <expr> we getcmdtype() == ':' && getcmdline() ==# 'we' ? 'We' 
 
 -- File finding
 vim.api.nvim_set_keymap("n", "<LEADER>f", ":Files .<CR>", opts)
-
--- Cancel fzf instead of leaving terminal mode when Escape is pressed.
-vim.api.nvim_create_autocmd("FileType", {
-	group = vim.api.nvim_create_augroup("FzfEscape", { clear = true }),
-	pattern = "fzf",
-	callback = function(event)
-		vim.keymap.set("t", "<Esc>", "<C-c>", { buffer = event.buf, silent = true })
-	end,
-})
 
 -- vim.api.nvim_set_keymap("n", "<LEADER>fs", ":lua require('telescope.builtin').live_grep"<CR>, opts)
 vim.api.nvim_set_keymap("n", "<LEADER>fs", ":lua require('telescope.builtin').live_grep()<CR>", opts)
@@ -187,12 +215,6 @@ end
 
 function findFunctionSymbols()
 	require("telescope.builtin").lsp_document_symbols({
-		attach_mappings = function(_, map)
-			local close = require("telescope.actions").close
-			map("i", "<Esc>", close)
-			map("n", "<Esc>", close)
-			return true
-		end,
 		symbols = { "Function", "Method", "Constructor" },
 		layout_strategy = "horizontal",
 		symbol_width = 70,
@@ -388,15 +410,3 @@ vim.api.nvim_set_keymap("v", "<leader>ci", "<cmd>CodeCompanion<CR>", opts)
 --     vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>cmt', ':CMakeToggleTerminal<CR>', opts)
 --   end
 -- })
-
---////////////////////////////////////////////////////////////////////////////
--- Format buffer on save if an LSP client is attached
---////////////////////////////////////////////////////////////////////////////
-vim.api.nvim_create_autocmd("BufWritePre", {
-	group = vim.api.nvim_create_augroup("lsp_format_on_save", { clear = true }),
-	callback = function()
-		if vim.lsp.get_clients({ bufnr = vim.api.nvim_get_current_buf() })[1] then
-			vim.lsp.buf.format({ async = false })
-		end
-	end,
-})
